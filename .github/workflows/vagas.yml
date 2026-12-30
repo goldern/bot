@@ -33,7 +33,6 @@ jobs:
       - name: Salvar novas vagas vistas
         run: |
           if ! git diff --quiet vistas.json; then
-            BOT_DOMAIN=".".join_placeholder
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@https://github.com"
             git add vistas.json
