@@ -39,7 +39,7 @@ def enviar_email(novas: list[str]) -> None:
     lista = "\n".join(f"- {vaga}" for vaga in novas)
     msg.set_content(f"Vagas novas detectadas em {URL}:\n\n{lista}\n")
 
-    with smtplib.SMTP_SSL("smtp.mail.com", 465) as smtp:
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
         smtp.login(usuario, senha)
         smtp.send_message(msg)
 
