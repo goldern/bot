@@ -1,9 +1,13 @@
-name: Monitorar vagas
+name: Monitorar vagas Jones
 
 on:
   schedule:
     - cron: "0 7,9,11,13,15,17,19,21 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: monitor-vagas-jones
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -29,10 +33,11 @@ jobs:
       - name: Salvar novas vagas vistas
         run: |
           if ! git diff --quiet vistas.json; then
-            BOT_DOMAIN="https://github.com"
+            BOT_DOMAIN=".".join_placeholder
             git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@${BOT_DOMAIN}"
+            git config user.email "41898282+github-actions[bot]@https://github.com"
             git add vistas.json
             git commit -m "Atualiza vistas.json"
+            git pull --rebase origin main
             git push
           fi
