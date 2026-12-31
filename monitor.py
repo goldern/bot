@@ -158,6 +158,10 @@ def enviar_email(novas: list[str], catalogo: dict[str, dict]) -> None:
     agora = datetime.now(FUSO_BRT).strftime("%d/%m/%Y às %H:%M (BRT)")
     qtd = len(novas)
     rotulo = "1 nova vaga" if qtd == 1 else f"{qtd} novas vagas"
+    em_github = os.environ.get("GITHUB_ACTIONS") == "true"
+    executor = "GitHub Actions" if em_github else "PC Local"
+    cor_executor_bg = "#ede9fe" if em_github else "#fef3c7"
+    cor_executor_fg = "#5b21b6" if em_github else "#92400e"
 
     linhas_texto = [f"Jones Software — {rotulo} ({agora})", ""]
     cartoes_html = []
@@ -223,7 +227,10 @@ def enviar_email(novas: list[str], catalogo: dict[str, dict]) -> None:
             <div style="font-size:18px;font-weight:700;color:#111827;">
               Jones Software &mdash; {html.escape(rotulo)}
             </div>
-            <div style="font-size:12px;color:#6b7280;margin-top:2px;">
+            <div style="font-size:12px;color:#6b7280;margin-top:4px;">
+              <span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;margin-right:6px;background:{cor_executor_bg};color:{cor_executor_fg};">
+                {html.escape(executor)}
+              </span>
               Verificado em {html.escape(agora)}
             </div>
           </div>
@@ -242,7 +249,7 @@ def enviar_email(novas: list[str], catalogo: dict[str, dict]) -> None:
     """
 
     msg = EmailMessage()
-    msg["Subject"] = f"Jones: {rotulo}"
+    msg["Subject"] = f"[{executor}] Jones: {rotulo}"
     msg["From"] = usuario
     msg["To"] = DESTINO
     msg.set_content("\n".join(linhas_texto))
